@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="black">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherStudy | AI Quiz & Planning Hub</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- ==================== SIDEBAR ==================== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">A</div>
+                <div class="logo-text">Aethera <span class="logo-sub">Pro</span></div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <button class="nav-item active" id="nav-planner" data-target="panel-planner">
+                    <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <span>Planner Cockpit</span>
+                </button>
+                <button class="nav-item" id="nav-chat" data-target="panel-chat">
+                    <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    <span>AI Chat Room</span>
+                </button>
+                <button class="nav-item" id="nav-quiz" data-target="panel-quiz">
+                    <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    <span>Quiz Workspace</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                    <span class="theme-icon-light">☀️ Solaris Light</span>
+                    <span class="theme-icon-dark">🌙 Celestial Noir</span>
+                </button>
+                <button class="settings-btn" id="open-settings-btn" title="AI Configuration">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span>Config AI Engine</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <main class="content-area">
+            
+            <!-- PANEL 1: PLANNER COCKPIT (UNCHANGED) -->
+            <section class="content-panel active" id="panel-planner">
+                <header class="panel-header">
+                    <div>
+                        <span class="header-pretitle" id="planner-date-string">Planner | Loading...</span>
+                        <h1 class="header-title">Planner Cockpit</h1>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="stat-badge">
+                            <span class="stat-num" id="stat-tasks">0</span>
+                            <span class="stat-lbl">Goals Left</span>
+                        </div>
+                        <div class="stat-badge">
+                            <span class="stat-num" id="stat-pomodoros">0.0h</span>
+                            <span class="stat-lbl">Focus Hours</span>
+                        </div>
+                    </div>
+                </header>
+                
+                <div class="planner-grid">
+                    <!-- Left Column: Pomodoro & Statistics -->
+                    <div class="planner-col-left">
+                        <!-- Pomodoro Card -->
+                        <div class="glass-card timer-card">
+                            <h3 class="card-title">Focus Timer</h3>
+                            <div class="timer-modes">
+                                <button class="timer-mode-btn active" data-minutes="25">Deep Focus</button>
+                                <button class="timer-mode-btn" data-minutes="5">Short Break</button>
+                                <button class="timer-mode-btn" data-minutes="15">Long Break</button>
+                            </div>
+                            
+                            <div class="timer-display-ring">
+                                <svg class="timer-svg" viewBox="0 0 200 200">
+                                    <circle class="timer-ring-bg" cx="100" cy="100" r="92"></circle>
+                                    <circle class="timer-ring-progress" id="pomodoro-progress" cx="100" cy="100" r="92"></circle>
+                                </svg>
+                                <div class="timer-text-container">
+                                    <span class="timer-digits" id="timer-digits">25:00</span>
+                                    <span class="timer-label" id="timer-state-label">Concentrate</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timer-controls">
+                                <button class="btn btn-secondary btn-icon" id="timer-reset-btn" title="Reset Session">↺</button>
+                                <button class="btn btn-primary btn-glow" id="timer-toggle-btn">Start Focus</button>
+                            </div>
+                        </div>
+
+                        <!-- Planning Chatbot Card -->
+                        <div class="glass-card planner-chat-card" style="margin-top: 24px; display: flex; flex-direction: column;">
+                            <div class="planner-chat-header" style="margin-bottom: 12px;">
+                                <h3 class="card-title" style="margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between;">
+                                    <span>📅 Planner AI Companion</span>
+                                    <span class="badge-planning" style="background-color: var(--accent-primary); color: var(--btn-text); font-size: 0.7rem; font-weight: bold; padding: 4px 8px; border-radius: 12px; white-space: nowrap;">Planner Only</span>
+                                </h3>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">I can help you build study routines, goals, and timetables. Academic topics are blocked!</p>
+                            </div>
+                            <div class="chat-messages planner-chat-messages" id="planner-chat-messages" style="height: 180px; max-height: 180px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 12px; margin-bottom: 12px; background-color: rgba(0,0,0,0.15);">
+                                <!-- Messages will load dynamically -->
+                            </div>
+                            <div class="suggestion-container planner-chat-suggestions" id="planner-chat-suggestions" style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
+                                <!-- Suggestion chips loaded dynamically -->
+                            </div>
+                            <div class="chat-input-area" style="display: flex; gap: 8px;">
+                                <input type="text" class="input-field planner-chat-input" id="planner-chat-input" placeholder="Ask for routines, scheduling, or study tips..." style="flex-grow: 1; font-size: 0.85rem;">
+                                <button class="btn btn-primary btn-small" id="btn-send-planner-chat">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Milestone Checklist & Calendar Scheduler -->
+                    <div class="planner-col-right">
+                        <!-- Milestone Tracker -->
+                        <div class="glass-card checklist-card">
+                            <div class="checklist-header">
+                                <h3 class="card-title">Milestone Tracker</h3>
+                                <span class="checklist-pct" id="todo-pct">0%</span>
+                            </div>
+                            <div class="todo-progress-container">
+                                <div class="todo-progress-fill" id="todo-progress-fill" style="width: 0%"></div>
+                            </div>
+                            
+                            <form class="todo-form" id="todo-form">
+                                <input type="text" class="input-field todo-input" id="todo-input" placeholder="Conquer a new study target..." required>
+                                <select class="select-field" id="todo-category">
+                                    <option value="Science">🧬 Science</option>
+                                    <option value="Mathematics">📐 Math</option>
+                                    <option value="Programming">💻 Code</option>
+                                    <option value="History">🏛️ History</option>
+                                    <option value="General">🌱 General</option>
+                                </select>
+                                <button type="submit" class="todo-add-btn">+</button>
+                            </form>
+                            
+                            <ul class="todo-list" id="todo-list-container">
+                                <!-- Rendered dynamically -->
+                            </ul>
+                        </div>
+                        
+                        <!-- Calendar Scheduler -->
+                        <div class="glass-card calendar-card">
+                            <div class="calendar-header">
+                                <h3 class="card-title">Study Blocks & Revision Timings</h3>
+                                <button class="btn btn-primary btn-small" id="btn-open-scheduler">Add Event</button>
+                            </div>
+                            <div class="calendar-grid-header">
+                                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                            </div>
+                            <div class="calendar-days-grid" id="calendar-days-container">
+                                <!-- Calendar dates grid rendered dynamically -->
+                            </div>
+                            <div class="calendar-timeline-list" id="calendar-list-container">
+                                <!-- Dynamic daily timeline elements -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- PANEL 2: AI CHAT ROOM -->
+            <section class="content-panel" id="panel-chat">
+                <header class="panel-header">
+                    <div>
+                        <span class="header-pretitle" id="ai-active-mode-label">✨ General AI Assistant</span>
+                        <h1 class="header-title">General AI Chat Room</h1>
+                    </div>
+                </header>
+                
+                <div class="chat-wrapper glass-card">
+                    
+                    <!-- Grammar Warning Banner -->
+                    <div class="grammar-correction-banner" id="grammar-banner" style="display: none;">
+                        <div class="grammar-banner-icon">✍️</div>
+                        <div class="grammar-banner-text">
+                            <strong>Grammar Correction:</strong> 
+                            <span id="grammar-banner-message">Tip phrase.</span>
+                        </div>
+                        <button class="grammar-banner-close" id="grammar-banner-close">&times;</button>
+                    </div>
+                    
+                    <div class="chat-messages" id="chat-messages-container">
+                        <!-- Messages loaded dynamically -->
+                    </div>
+                    
+                    <div class="suggestion-container" id="chat-suggestions">
+                        <!-- Suggestion chips dynamically rendered -->
+                    </div>
+                    
+                    <div class="chat-input-area">
+                        <textarea class="chat-textarea" id="chat-textarea" placeholder="Ask General AI anything... explain physics, write code, tell a joke, or general questions..." rows="1"></textarea>
+                        <button class="chat-send-btn" id="chat-send-btn" title="Send message">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- PANEL 3: QUIZ WORKSPACE (UPGRADED) -->
+            <section class="content-panel" id="panel-quiz">
+                <header class="panel-header">
+                    <div>
+                        <span class="header-pretitle">Cognitive Quizzer</span>
+                        <h1 class="header-title">Self-Assessment Arena</h1>
+                    </div>
+                </header>
+                
+                <div class="quiz-container">
+                    
+                    <!-- State 1: Subject Selection -->
+                    <div class="quiz-view glass-card" id="quiz-config-view">
+                        <div class="quiz-header-decoration">
+                            <span class="quiz-badge">Evaluation Dashboard</span>
+                            <h2 class="quiz-main-title">AI Cognitive Quizzer</h2>
+                            <p class="quiz-description">Select a subject area below. Each subject contains 40 progressive quizzes — from foundational basics to expert-level mastery. Each quiz has 50 questions with instant AI feedback. Score 60%+ to unlock the next quiz!</p>
+                        </div>
+                        
+                        <div class="quiz-config-options">
+                            <div class="form-group">
+                                <label class="form-label">Select Subject</label>
+                                <div class="subject-grid">
+                                    <button class="subject-card active" data-subject="Science">
+                                        <span class="subject-icon">🧬</span>
+                                        <strong>Science & Physics</strong>
+                                    </button>
+                                    <button class="subject-card" data-subject="Mathematics">
+                                        <span class="subject-icon">📐</span>
+                                        <strong>Mathematics</strong>
+                                    </button>
+                                    <button class="subject-card" data-subject="Programming">
+                                        <span class="subject-icon">💻</span>
+                                        <strong>Programming & CS</strong>
+                                    </button>
+                                    <button class="subject-card" data-subject="History">
+                                        <span class="subject-icon">🏛️</span>
+                                        <strong>History & Social</strong>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quiz Grid: 40 quizzes shown as cards -->
+                        <div class="quiz-grid-section" id="quiz-grid-section">
+                            <h3 class="quiz-grid-title" id="quiz-grid-title">Science & Physics — Quiz Progression</h3>
+                            <div class="quiz-grid-difficulty-legend">
+                                <span class="legend-item"><span class="legend-dot beginner"></span>Beginner</span>
+                                <span class="legend-item"><span class="legend-dot intermediate"></span>Intermediate</span>
+                                <span class="legend-item"><span class="legend-dot advanced"></span>Advanced</span>
+                                <span class="legend-item"><span class="legend-dot expert"></span>Expert</span>
+                                <span class="legend-item"><span class="legend-dot mastery"></span>Mastery</span>
+                            </div>
+                            <div class="quiz-progression-grid" id="quiz-progression-grid">
+                                <!-- 40 quiz cards rendered dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- State 2: Active Quiz -->
+                    <div class="quiz-view glass-card" id="quiz-active-view" style="display: none;">
+                        <div class="quiz-active-header">
+                            <div class="quiz-progress-row">
+                                <span class="quiz-step-indicator" id="quiz-step-indicator">Question 1 of 50</span>
+                                <span class="quiz-level-badge" id="quiz-level-badge">Quiz 1 — Beginner</span>
+                                <span class="quiz-timer" id="quiz-active-timer">⏱️ 45s</span>
+                            </div>
+                            <div class="quiz-progress-bar-container">
+                                <div class="quiz-progress-bar" id="quiz-progress-bar" style="width: 2%;"></div>
+                            </div>
+                        </div>
+                        <div class="quiz-question-container">
+                            <h3 class="quiz-question-text" id="quiz-question-text">Loading question...</h3>
+                            <div class="quiz-options-list" id="quiz-options-container">
+                                <!-- Render options dynamically -->
+                            </div>
+                        </div>
+                        
+                        <!-- Instant Feedback Banner -->
+                        <div class="quiz-feedback-banner" id="quiz-feedback-banner" style="display: none;">
+                            <div class="feedback-icon" id="feedback-icon">✅</div>
+                            <div class="feedback-content">
+                                <strong id="feedback-title">Correct!</strong>
+                                <p id="feedback-explanation">Explanation goes here...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-active-footer">
+                            <button class="btn btn-secondary" id="btn-quit-quiz">Quit Quiz</button>
+                            <div class="quiz-score-live">
+                                <span id="live-score-display">Score: 0/0</span>
+                            </div>
+                            <button class="btn btn-primary btn-glow" id="btn-next-question" disabled>Next Question</button>
+                        </div>
+                    </div>
+                    
+                    <!-- State 3: Results & Review -->
+                    <div class="quiz-view glass-card" id="quiz-results-view" style="display: none;">
+                        <div class="quiz-results-top">
+                            <div class="score-ring-container">
+                                <svg class="score-svg" viewBox="0 0 120 120">
+                                    <circle class="score-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="score-progress" id="results-ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                                </svg>
+                                <div class="score-text-container">
+                                    <span class="quiz-score-digits" id="results-score-digits">30/50</span>
+                                    <span class="score-label">Correct</span>
+                                </div>
+                            </div>
+                            <div class="results-summary-text">
+                                <span class="quiz-tag" id="results-status-badge">Passed</span>
+                                <h2 class="results-main-title" id="results-subject-header">Assessment Complete!</h2>
+                                <p class="results-subtitle" id="results-commentary">Great job! You showed deep understanding of this subject.</p>
+                                <p class="results-unlock-msg" id="results-unlock-msg" style="display:none;"></p>
+                            </div>
+                        </div>
+                        
+                        <div class="results-sections-grid">
+                            <!-- Left: Strengths & Weaknesses -->
+                            <div class="results-left-pane">
+                                <div class="results-card glass-inner-card">
+                                    <h3 class="results-card-title">🤖 AI Performance Report</h3>
+                                    <div class="pros-cons-container" style="display: flex; flex-direction: column; gap: 16px; margin-top: 12px;">
+                                        <div class="pros-block">
+                                            <h4 style="color: var(--success); font-size: 0.9rem; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                                                <span>✅ Strengths (Pros)</span>
+                                            </h4>
+                                            <ul id="results-pros-list" style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--text-secondary);">
+                                                <!-- Pros loaded dynamically -->
+                                            </ul>
+                                        </div>
+                                        <div class="cons-block">
+                                            <h4 style="color: var(--danger); font-size: 0.9rem; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                                                <span>❌ Areas to Review (Cons)</span>
+                                            </h4>
+                                            <ul id="results-cons-list" style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--text-secondary);">
+                                                <!-- Cons loaded dynamically -->
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="results-action-row" style="margin-top: 16px;">
+                                    <button class="btn btn-primary btn-glow" id="btn-sync-weaknesses" style="width: 100%;">📅 Sync Weaknesses to Planner</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Question-by-Question Review -->
+                            <div class="results-right-pane">
+                                <div class="results-card glass-inner-card">
+                                    <h3 class="results-card-title">📝 Question Review</h3>
+                                    <div class="question-review-list" id="question-review-list">
+                                        <!-- Question review cards rendered dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="results-footer" style="margin-top: 24px; display: flex; justify-content: flex-end;">
+                            <button class="btn btn-secondary" id="btn-results-reset">Back to Quiz Grid</button>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- ==================== MODALS ==================== -->
+    
+    <!-- Modal 1: API Configuration -->
+    <div class="modal-overlay" id="modal-settings">
+        <div class="modal-container glass-card">
+            <div class="modal-header">
+                <h3 class="modal-title">AI Engine Settings</h3>
+                <button class="modal-close" id="modal-settings-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="gemini-api-key-input">Gemini API Key</label>
+                    <input type="password" class="input-field" id="gemini-api-key-input" placeholder="Paste AI Studio API Key (AIzaSy...)">
+                    <p class="form-tip">Get a free key from <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>. Stored locally in your browser cache.</p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Active Model</label>
+                    <select class="select-field" style="width: 100%" disabled>
+                        <option>Gemini 2.5 Flash (Default)</option>
+                    </select>
+                </div>
+                <div class="api-status-box info-status" id="api-status-text">
+                    ⚠️ Running in Local Simulation (Offline) Mode.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-settings-clear">Remove Key</button>
+                <button class="btn btn-primary" id="modal-settings-save">Save Config</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal 2: Event Planner Scheduler -->
+    <div class="modal-overlay" id="modal-schedule">
+        <div class="modal-container glass-card">
+            <div class="modal-header">
+                <h3 class="modal-title">Schedule Objective</h3>
+                <button class="modal-close" id="modal-schedule-close">&times;</button>
+            </div>
+            <form id="schedule-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="event-title">Event/Goal Name</label>
+                        <input type="text" class="input-field" id="event-title" placeholder="e.g., Physics Midterm Review" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="event-date">Date</label>
+                            <input type="date" class="input-field" id="event-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="event-time">Start Time</label>
+                            <input type="time" class="input-field" id="event-time" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="event-tag">Category</label>
+                        <select class="select-field" id="event-tag" style="width: 100%">
+                            <option value="exam">🏆 Exam Review</option>
+                            <option value="revision">📝 Weakness Revision</option>
+                            <option value="study">🔬 Focus Session</option>
+                            <option value="general">🌿 Wellness / Buffer</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-schedule-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Schedule Block</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
